@@ -1,0 +1,2280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KYNOVA — Your greatest project is yourself.</title>
+
+<style>
+:root {
+  --bg: #080808;
+  --panel: #111;
+  --panel2: #181818;
+  --line: #303030;
+  --white: #f4f4f2;
+  --muted: #999;
+  --silver: #c9c9c5;
+  --accent: #aaa1ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, Arial, sans-serif;
+}
+
+button, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.wrap {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+
+.nav {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #252525;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 19px;
+  letter-spacing: .25em;
+  font-weight: 600;
+}
+
+.mark {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  font-size: 17px;
+}
+
+.mark:after {
+  content: "";
+  position: absolute;
+  width: 45px;
+  height: 16px;
+  border: 1px solid #777;
+  border-radius: 50%;
+  transform: rotate(-38deg);
+}
+
+.navlinks {
+  display: flex;
+  gap: 25px;
+}
+
+.navlinks button {
+  border: 0;
+  background: none;
+  color: #999;
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+
+.navlinks button:hover,
+.navlinks button.active {
+  color: white;
+}
+
+.menu {
+  display: none;
+  background: transparent;
+  border: 1px solid #555;
+  color: white;
+  padding: 9px 13px;
+}
+
+.view {
+  display: none;
+  min-height: 80vh;
+}
+
+.view.show {
+  display: block;
+}
+
+.hero {
+  min-height: 580px;
+  display: grid;
+  grid-template-columns: 1fr .9fr;
+  align-items: center;
+  gap: 55px;
+  padding: 70px 0;
+}
+
+.eyebrow {
+  color: #999;
+  font-size: 10px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -.06em;
+  margin: 25px 0;
+}
+
+.hero h1 span {
+  color: #999;
+}
+
+.hero p,
+.muted {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.hero p {
+  max-width: 480px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.primary,
+.secondary {
+  padding: 14px 19px;
+  font-size: 10px;
+  letter-spacing: .14em;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.primary {
+  background: #eee;
+  color: #080808;
+  border: 1px solid #eee;
+}
+
+.primary:hover {
+  background: #ccc;
+}
+
+.secondary {
+  background: transparent;
+  color: #eee;
+  border: 1px solid #555;
+}
+
+.secondary:hover {
+  border-color: #eee;
+}
+
+.hero-art {
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #292929;
+  background: radial-gradient(ellipse, #454545, #171717 45%, #090909 75%);
+}
+
+.hero-art:before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 330px;
+  border: 1px solid #888;
+  border-radius: 48%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%) rotate(20deg);
+  box-shadow: 0 0 60px #aaa3, inset 0 0 50px #aaa2;
+}
+
+.hero-art:after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 95px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%) rotate(-35deg);
+}
+
+.orb {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: white;
+  left: 72%;
+  top: 28%;
+  box-shadow: 0 0 20px 7px #fff8;
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: #aaa;
+  font-size: 9px;
+  letter-spacing: .2em;
+}
+
+.section {
+  padding: 65px 0;
+  border-top: 1px solid #252525;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.section h2 {
+  font-weight: 400;
+  font-size: 34px;
+  letter-spacing: -.04em;
+}
+
+.section-head p {
+  max-width: 390px;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pillars,
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 11px;
+}
+
+.pillar,
+.tile,
+.experience,
+.rec {
+  background: linear-gradient(145deg, #171717, #0d0d0d);
+  border: 1px solid #303030;
+  padding: 22px;
+}
+
+.pillar {
+  min-height: 155px;
+}
+
+.pillar small,
+.tile small {
+  color: #888;
+  font-size: 9px;
+  letter-spacing: .17em;
+}
+
+.pillar h3,
+.tile h3,
+.experience h3 {
+  font-weight: 450;
+}
+
+.pillar p,
+.tile p,
+.experience p,
+.rec p {
+  color: #999;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tiles {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tile {
+  min-height: 185px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.content-page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 65px 25px;
+}
+
+.content-page h1 {
+  font-size: clamp(35px, 5vw, 50px);
+  font-weight: 400;
+  letter-spacing: -.05em;
+}
+
+.content-page h2 {
+  font-weight: 400;
+}
+
+.library-grid,
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.experience {
+  transition: .2s;
+}
+
+.experience:hover,
+.rec:hover {
+  border-color: #888;
+  transform: translateY(-2px);
+}
+
+.experience small,
+.rec small {
+  color: #999;
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+.experience button {
+  margin-top: 12px;
+}
+
+.discover-feature {
+  margin: 35px 0 50px;
+  padding: 35px;
+  background: linear-gradient(135deg, #1d1d1d, #0c0c0c);
+  border: 1px solid #333;
+}
+
+.discover-feature h2 {
+  font-size: 32px;
+  margin: 20px 0 10px;
+}
+
+.discover-feature p {
+  color: #999;
+  line-height: 1.8;
+  font-size: 13px;
+  max-width: 650px;
+}
+
+
+.personalised-section {
+  margin: 45px 0 55px;
+  padding: 28px;
+  border: 1px solid #393442;
+  background: linear-gradient(135deg, #17151d, #0c0c0e);
+}
+.personalised-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.personalised-heading h2 { margin:12px 0 8px; font-size:26px; }
+.personalised-heading p { color:#999; max-width:620px; line-height:1.7; font-size:13px; }
+.personalised-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-top:24px;
+}
+.personalised-card {
+  padding:22px;
+  border:1px solid #343139;
+  background:#111;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.personalised-card small { color:#b6adff; font-size:9px; letter-spacing:.13em; }
+.personalised-card h3 { margin:14px 0 8px; font-size:18px; }
+.personalised-card p { color:#999; font-size:12px; line-height:1.7; }
+.personalised-card .reason { color:#d0caff; margin-top:auto; padding-top:12px; }
+.personalised-card button { margin-top:16px; }
+.personalised-empty { color:#aaa; font-size:13px; line-height:1.7; padding:16px 0; }
+@media(max-width:760px) {
+  .personalised-grid { grid-template-columns:1fr; }
+  .personalised-section { padding:20px; }
+}
+.discover-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 22px 0;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #aaa;
+  padding: 10px 13px;
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  color: white;
+  border-color: white;
+  background: #1c1c1c;
+}
+
+.onboard {
+  max-width: 760px;
+  margin: auto;
+  padding: 65px 25px;
+}
+
+.backrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #999;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.progress {
+  height: 3px;
+  background: #292929;
+  margin: 25px 0 50px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: white;
+  transition: width .3s;
+}
+
+.question {
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 400;
+  letter-spacing: -.04em;
+  margin: 17px 0;
+}
+
+.sub {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.choice {
+  min-height: 65px;
+  text-align: left;
+  padding: 16px;
+  background: #111;
+  color: #ddd;
+  border: 1px solid #383838;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.choice:hover,
+.choice.selected {
+  border-color: white;
+  background: #1c1c1c;
+}
+
+.tick {
+  width: 17px;
+  height: 17px;
+  border: 1px solid #777;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+}
+
+.choice.selected .tick {
+  background: white;
+  color: black;
+}
+
+.field {
+  width: 100%;
+  min-height: 115px;
+  resize: vertical;
+  background: #111;
+  border: 1px solid #444;
+  color: white;
+  padding: 15px;
+  font: inherit;
+  font-size: 13px;
+}
+
+.on-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.profile-card {
+  background: linear-gradient(135deg, #191919, #0c0c0c);
+  border: 1px solid #444;
+  padding: 30px;
+  margin: 28px 0;
+}
+
+.profile-card h2 {
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.profile-card p {
+  color: #aaa;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.chip {
+  border: 1px solid #444;
+  color: #ccc;
+  padding: 8px 11px;
+  font-size: 10px;
+}
+
+.lesson-panel {
+  display: none;
+  margin-top: 30px;
+}
+
+.lesson-panel.show {
+  display: block;
+}
+
+.lesson-panel h2 {
+  font-size: 27px;
+}
+
+.lesson-panel p {
+  color: #aaa;
+  line-height: 1.8;
+}
+
+
+/* GUIDED EXPERIENCE — PROTOTYPE 2.3 */
+.mind-feature {
+  margin: 34px 0 30px;
+  padding: 30px;
+  border: 1px solid #494354;
+  background: radial-gradient(ellipse at top right, #282238 0%, #15131a 38%, #0d0d0d 78%);
+}
+.mind-feature h2 { font-size: 30px; font-weight: 400; margin: 14px 0 10px; }
+.mind-feature p { max-width: 680px; color: #aaa; line-height: 1.8; font-size: 13px; }
+.mind-feature-meta { color: #b6adff; font-size: 9px; letter-spacing: .16em; }
+.guided-experience {
+  display: none;
+  margin: 28px 0 45px;
+  padding: 30px;
+  border: 1px solid #38343f;
+  background: linear-gradient(145deg, #17151d, #0b0b0d);
+}
+.guided-experience.show { display: block; }
+.mind-topline { display:flex; justify-content:space-between; gap:15px; color:#aaa; font-size:10px; letter-spacing:.12em; }
+.mind-progress { height:3px; background:#302d35; margin:18px 0 35px; }
+.mind-progress span { display:block; height:100%; width:0; background:#c9c2ff; transition:width .25s; }
+.mind-step-label { color:#b6adff; font-size:10px; letter-spacing:.18em; }
+.mind-step-title { font-size:clamp(28px,4vw,40px); font-weight:400; letter-spacing:-.04em; margin:14px 0; }
+.mind-step-copy { max-width:760px; color:#aaa; font-size:14px; line-height:1.9; }
+.mind-insight { margin:24px 0; padding:20px; border-left:2px solid #aaa1ff; background:#121117; color:#d5d1e6; line-height:1.8; font-size:13px; }
+.mind-options { display:grid; grid-template-columns:1fr; gap:10px; margin:22px 0; }
+.mind-option { text-align:left; padding:16px 18px; border:1px solid #3b3941; background:#101010; color:#ddd; line-height:1.6; }
+.mind-option:hover, .mind-option.selected { border-color:#c3bbff; background:#1c1925; }
+.mind-feedback { display:none; margin:16px 0; padding:18px; border:1px solid #4a4558; background:#17151d; color:#c9c2ff; line-height:1.8; font-size:13px; }
+.mind-feedback.show { display:block; }
+.mind-reflection { width:100%; min-height:120px; resize:vertical; padding:15px; color:#eee; background:#090909; border:1px solid #45414d; font:inherit; font-size:13px; line-height:1.7; }
+.mind-actions { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:26px; }
+.mind-complete { padding:22px; border:1px solid #484354; background:#15131b; margin-top:20px; }
+.mind-complete h3 { font-size:24px; font-weight:400; }
+.mind-complete p { color:#aaa; line-height:1.8; font-size:13px; }
+/* PROTOTYPE 2.3 — PERSONAL INSIGHT ENGINE */
+.mind-personal-prompt { margin:22px 0 12px; color:#e8e4f2; font-size:16px; line-height:1.7; }
+.mind-insight-response { display:none; margin:22px 0 8px; padding:22px; border:1px solid #514a65; background:linear-gradient(145deg,#1b1824,#111014); }
+.mind-insight-response.show { display:block; }
+.mind-insight-response h3 { margin:0 0 8px; color:#c9c2ff; font-size:10px; letter-spacing:.16em; font-weight:500; }
+.mind-insight-response p { margin:0 0 18px; color:#dedbe7; font-size:13px; line-height:1.85; }
+.mind-insight-response p:last-child { margin-bottom:0; }
+.mind-insight-note { color:#999 !important; font-size:11px !important; }
+@media(max-width:760px) {
+  .mind-feature, .guided-experience { padding:20px; }
+  .mind-topline { flex-direction:column; }
+}
+
+.reflection-box {
+  margin-top: 20px;
+  padding: 22px;
+  border: 1px solid #333;
+  background: #111;
+}
+
+.reflection-box textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  color: white;
+  background: #090909;
+  border: 1px solid #444;
+  resize: vertical;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.stat {
+  background: #111;
+  border: 1px solid #333;
+  padding: 22px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.stat span {
+  color: #999;
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+.footer {
+  border-top: 1px solid #252525;
+  padding: 28px 0;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: .12em;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.notice {
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 15px;
+  min-height: 18px;
+}
+
+@media(max-width: 760px) {
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    right: 0;
+    background: #111;
+    padding: 20px;
+    z-index: 5;
+    flex-direction: column;
+  }
+
+  .navlinks.open {
+    display: flex;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 50px 0;
+  }
+
+  .hero-art {
+    height: 280px;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tiles,
+  .library-grid,
+  .rec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+
+  .discover-feature {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap nav">
+  <div class="brand">
+    <span class="mark">K</span>
+    <span>KYNOVA</span>
+  </div>
+
+  <nav class="navlinks" id="navlinks">
+    <button class="active" data-page="home" onclick="showPage('home')">HOME</button>
+    <button data-page="discover" onclick="showPage('discover')">DISCOVER</button>
+    <button data-page="experiences" onclick="showPage('experiences')">EXPERIENCES</button>
+    <button data-page="journey" onclick="showPage('journey')">MY JOURNEY</button>
+    <button data-page="about" onclick="showPage('about')">ABOUT</button>
+  </nav>
+
+  <button class="menu" onclick="toggleMenu()">MENU</button>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="view show">
+  <div class="wrap">
+
+    <div class="hero">
+      <div>
+        <div class="eyebrow">SCIENCE MEETS SELF-DISCOVERY</div>
+
+        <h1>Your greatest<br><span>project is</span><br>yourself.</h1>
+
+        <p>
+          Understand your mind. Explore your behaviour.
+          Discover your potential. A space for curiosity,
+          meaningful challenges and continuous personal growth.
+        </p>
+
+        <div class="actions">
+          <button class="primary" onclick="startJourney()">BEGIN YOUR JOURNEY ↗</button>
+          <button class="secondary" onclick="showPage('discover')">EXPLORE KYNOVA</button>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <span class="orb"></span>
+        <div class="art-caption">A JOURNEY INTO THE SELF — 001</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">THE FIVE PILLARS</div>
+          <h2>Discover what makes you, you.</h2>
+        </div>
+        <p>
+          Explore the science of human behaviour and the small
+          choices that shape who we become.
+        </p>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar">
+          <small>01 / MIND</small>
+          <h3>Psychology</h3>
+          <p>Why do I behave the way I do?</p>
+        </article>
+
+        <article class="pillar">
+          <small>02 / BRAIN</small>
+          <h3>Neuroscience</h3>
+          <p>What happens inside my brain?</p>
+        </article>
+
+        <article class="pillar">
+          <small>03 / ACTION</small>
+          <h3>Discipline</h3>
+          <p>How can I become more consistent?</p>
+        </article>
+
+        <article class="pillar">
+          <small>04 / ADAPT</small>
+          <h3>Resilience</h3>
+          <p>How do I respond to challenges?</p>
+        </article>
+
+        <article class="pillar">
+          <small>05 / AWARENESS</small>
+          <h3>Self-awareness</h3>
+          <p>How well do I know myself?</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">YOUR NEXT DISCOVERY</div>
+          <h2>Curiosity, in action.</h2>
+        </div>
+        <p>Short interactive experiences and deeper explorations.
+        No pressure. Follow what interests you.</p>
+      </div>
+
+      <div class="tiles">
+        <article class="tile">
+          <small>01 / ATTENTION</small>
+          <div>
+            <h3>Where does your attention go?</h3>
+            <p>Explore how focus can shift when distractions compete for your attention.</p>
+          </div>
+        </article>
+
+        <article class="tile">
+          <small>02 / HABITS</small>
+          <div>
+            <h3>The small actions that add up</h3>
+            <p>Discover how cues and routines can shape everyday behaviour.</p>
+          </div>
+        </article>
+
+        <article class="tile">
+          <small>03 / REFLECTION</small>
+          <div>
+            <h3>A question worth asking</h3>
+            <p>What is one thing you would like to understand better about yourself?</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ONBOARDING -->
+
+<section id="onboarding" class="view">
+  <div class="onboard">
+
+    <div class="backrow">
+      <button class="secondary" onclick="showPage('home')">← EXIT</button>
+      <span id="stepCount">QUESTION 1 OF 6</span>
+    </div>
+
+    <div class="progress">
+      <span id="progressBar" style="width:0%"></span>
+    </div>
+
+    <div id="questionArea"></div>
+
+    <div class="on-actions">
+      <button id="backBtn" class="secondary" onclick="previousStep()">BACK</button>
+      <button id="nextBtn" class="primary" onclick="nextStep()">CONTINUE ↗</button>
+    </div>
+
+    <p class="notice" id="onboardNotice"></p>
+  </div>
+</section>
+
+<!-- PROFILE -->
+
+<section id="profile" class="view">
+  <div class="content-page">
+    <div class="eyebrow">YOUR KYNOVA STARTING POINT</div>
+    <h1>Your journey, taking shape.</h1>
+
+    <p class="muted">
+      This is a starting point based on the interests you selected.
+      It is not a personality test or a diagnosis.
+    </p>
+
+    <div class="profile-card">
+      <div class="eyebrow">YOUR EXPLORER PROFILE</div>
+      <h2 id="profileTitle">The Curious Explorer</h2>
+      <p id="profileText">
+        Your journey starts with curiosity.
+      </p>
+      <div class="chips" id="profileChips"></div>
+    </div>
+
+    <div class="eyebrow">THREE EXPERIENCES TO START WITH</div>
+    <div class="rec-grid" id="recommendations"></div>
+
+    <div class="actions">
+      <button class="primary" onclick="showPage('experiences')">ENTER KYNOVA ↗</button>
+      <button class="secondary" onclick="editAnswers()">EDIT MY ANSWERS</button>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOVER -->
+
+<section id="discover" class="view">
+  <div class="content-page">
+
+    <div class="eyebrow">THE KYNOVA DISCOVERY LIBRARY</div>
+    <h1>Understand what makes you, you.</h1>
+
+    <p class="muted">
+      Explore the science behind your mind, behaviour and
+      personal development. Follow your curiosity.
+    </p>
+
+    <div class="discover-feature">
+      <div class="eyebrow">A DIFFERENT WAY TO SEE YOURSELF</div>
+      <h2>Every question opens a new perspective.</h2>
+      <p>
+        From how your brain processes information to why people
+        behave the way they do, discover ideas that help explain
+        the human experience.
+      </p>
+    </div>
+
+    <section class="personalised-section" aria-labelledby="personalisedTitle">
+      <div class="personalised-heading">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL DISCOVERY SPACE</div>
+          <h2 id="personalisedTitle">A few places to begin.</h2>
+          <p id="personalisedIntro">Complete your discovery questionnaire and KYNOVA will use your interests to suggest a few starting points. Your curiosity can always take you somewhere else.</p>
+        </div>
+      </div>
+      <div class="personalised-grid" id="personalisedGrid">
+        <p class="personalised-empty">Your recommendations will appear here after you complete the discovery questionnaire. In the meantime, explore the full library below.</p>
+      </div>
+    </section>
+
+    <div class="eyebrow">EXPLORE THE SIX AREAS</div>
+
+    <div class="discover-filters">
+      <button class="filter-btn active" onclick="filterDiscover('all',this)">ALL</button>
+      <button class="filter-btn" onclick="filterDiscover('psychology',this)">PSYCHOLOGY</button>
+      <button class="filter-btn" onclick="filterDiscover('neuroscience',this)">NEUROSCIENCE</button>
+      <button class="filter-btn" onclick="filterDiscover('behaviour',this)">HUMAN BEHAVIOUR</button>
+      <button class="filter-btn" onclick="filterDiscover('discipline',this)">DISCIPLINE</button>
+      <button class="filter-btn" onclick="filterDiscover('resilience',this)">RESILIENCE</button>
+      <button class="filter-btn" onclick="filterDiscover('awareness',this)">SELF-AWARENESS</button>
+    </div>
+
+    <div class="library-grid" id="discoverGrid">
+
+      <article class="experience discover-card" data-category="psychology">
+        <small>01 / PSYCHOLOGY</small>
+        <h3>The hidden influence of your thoughts</h3>
+        <p>Explore how thoughts, beliefs and mental shortcuts can influence the way you see the world.</p>
+        <button class="secondary" onclick="openLesson('The hidden influence of your thoughts','Your thoughts help you interpret the world, but they are not always complete or perfectly accurate. Cognitive biases are patterns that can influence judgement. Consider whether your first impression always tells the whole story.')">EXPLORE ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="psychology">
+        <small>01 / PSYCHOLOGY</small>
+        <h3>Understanding emotions</h3>
+        <p>Discover how emotions influence attention, decisions and everyday experiences.</p>
+        <button class="secondary" onclick="openLesson('Understanding emotions','Emotions provide information about how we experience situations. They can influence what we notice and how we respond. Understanding an emotion begins by noticing it without immediately judging yourself.')">EXPLORE ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="neuroscience">
+        <small>02 / NEUROSCIENCE</small>
+        <h3>Inside the world of attention</h3>
+        <p>Why can you concentrate deeply on one thing but overlook something nearby?</p>
+        <button class="secondary" onclick="openLesson('Inside the world of attention','Attention helps your brain prioritise information. Because attention has limits, focusing on one thing can mean missing other information. Think about what usually captures your attention.')">EXPLORE ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="neuroscience">
+        <small>02 / NEUROSCIENCE</small>
+        <h3>How your brain learns</h3>
+        <p>Explore neuroplasticity and how experience can contribute to changes in the brain.</p>
+        <button class="secondary" onclick="openLesson('How your brain learns','Neuroplasticity describes the brain ability to change its connections and activity in response to experience. Learning and practice can contribute to these changes over time.')">EXPLORE ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="behaviour">
+        <small>03 / HUMAN BEHAVIOUR</small>
+        <h3>Why do people follow the crowd?</h3>
+        <p>Discover social influence and how people around us can shape our decisions.</p>
+        <button class="secondary" onclick="openLesson('Why do people follow the crowd?','People can be influenced by social expectations and the behaviour of those around them. This is sometimes called social influence. Consider how a group opinion can affect a decision.')">EXPLORE ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="behaviour">
+        <small>03 / HUMAN BEHAVIOUR</small>
+        <h3>The science of motivation</h3>
+        <p>Explore why some goals feel meaningful while others are difficult to begin.</p>
+        <button class="secondary" onclick="openLesson('The science of motivation','Motivation can be influenced by personal interest, confidence, goals and surroundings. Consider what makes a task meaningful and what first step feels manageable.')">EXPLORE ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="discipline">
+        <small>04 / DISCIPLINE & HABITS</small>
+        <h3>How habits are formed</h3>
+        <p>Understand the role of cues, routines and rewards in repeated behaviour.</p>
+        <button class="secondary" onclick="openLesson('How habits are formed','Habits are behaviours that become more automatic through repetition in familiar contexts. A cue can prompt a routine, while its outcome can influence whether the behaviour is repeated.')">EXPLORE ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="discipline">
+        <small>04 / DISCIPLINE & HABITS</small>
+        <h3>Your environment shapes behaviour</h3>
+        <p>Explore how surroundings can make certain actions easier or harder.</p>
+        <button class="secondary" onclick="openLesson('Your environment shapes behaviour','Our surroundings can influence what we notice and which actions feel convenient. Small changes to an environment can sometimes make a desired behaviour easier to begin.')">EXPLORE ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="resilience">
+        <small>05 / RESILIENCE</small>
+        <h3>Understanding resilience</h3>
+        <p>Explore how people adapt and respond when they face difficult situations.</p>
+        <button class="secondary" onclick="openLesson('Understanding resilience','Resilience is the process of adapting when facing challenges. It does not mean never struggling. Support, learning and flexible thinking can all play a role.')">EXPLORE ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="resilience">
+        <small>05 / RESILIENCE</small>
+        <h3>The role of setbacks</h3>
+        <p>Consider how mistakes and unexpected outcomes can become opportunities to learn.</p>
+        <button class="secondary" onclick="openLesson('The role of setbacks','A setback can provide information about what worked and what may need to change. It does not define a person or determine what they can achieve next.')">EXPLORE ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="awareness">
+        <small>06 / SELF-AWARENESS</small>
+        <h3>Recognising your patterns</h3>
+        <p>Learn to observe your reactions, routines and choices with curiosity.</p>
+        <button class="secondary" onclick="openLesson('Recognising your patterns','Self-awareness involves noticing your thoughts, emotions and behaviour. Instead of immediately judging a pattern, observe when it happens and how you respond.')">REFLECT ↗</button>
+      </article>
+
+      <article class="experience discover-card" data-category="awareness">
+        <small>06 / SELF-AWARENESS</small>
+        <h3>What shapes your values?</h3>
+        <p>Explore the beliefs and principles that influence what matters to you.</p>
+        <button class="secondary" onclick="openLesson('What shapes your values?','Values are principles that help people decide what matters to them. They can be influenced by experiences, relationships and reflection.')">REFLECT ↗</button>
+      </article>
+
+    </div>
+
+    <div class="profile-card lesson-panel" id="lesson">
+      <div class="eyebrow">YOUR DISCOVERY</div>
+      <h2 id="lessonTitle"></h2>
+      <p id="lessonBody"></p>
+      <button class="secondary" onclick="closeLesson()">CLOSE</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+
+<section id="experiences" class="view">
+  <div class="content-page">
+
+    <div class="eyebrow">THE KYNOVA EXPERIENCE</div>
+    <h1>Explore. Experience. Understand.</h1>
+
+    <p class="muted">
+      Small experiences designed to help you explore the way
+      your mind works and how you interact with the world.
+    </p>
+
+    <section class="mind-feature">
+      <div class="mind-feature-meta">FEATURED GUIDED EXPLORATION / 001</div>
+      <h2>Understanding Your Mind</h2>
+      <p>Explore how your mind interprets everyday situations, why first impressions can be incomplete, and how a little curiosity can create room for a more balanced perspective.</p>
+      <button class="primary" onclick="startMindExperience()">START EXPLORATION ↗</button>
+      <p class="mind-feature-meta" id="mindExperienceStatus">A guided experience · About 5–8 minutes · Go at your own pace</p>
+    </section>
+
+    <section class="guided-experience" id="mindExperience" aria-live="polite">
+      <div class="mind-topline">
+        <span id="mindStepCount">EXPLORATION / 01</span>
+        <button class="secondary" onclick="closeMindExperience()">CLOSE EXPERIENCE</button>
+      </div>
+      <div class="mind-progress"><span id="mindProgressBar"></span></div>
+      <div id="mindExperienceContent"></div>
+      <div class="mind-actions">
+        <button class="secondary" id="mindBackButton" onclick="previousMindStep()">← BACK</button>
+        <button class="primary" id="mindNextButton" onclick="nextMindStep()">CONTINUE ↗</button>
+      </div>
+      <p class="notice" id="mindNotice"></p>
+    </section>
+
+    <div class="library-grid">
+
+      <article class="experience">
+        <small>EXPERIENCE 001 / ATTENTION</small>
+        <h3>The attention check-in</h3>
+        <p>What usually happens when you try to focus on something important?</p>
+        <button class="secondary" onclick="openLesson('The attention check-in','Attention is selective. Your brain prioritises certain information while filtering out other information. Notice what tends to attract your attention during a task.')">BEGIN ↗</button>
+      </article>
+
+      <article class="experience">
+        <small>EXPERIENCE 002 / MOTIVATION</small>
+        <h3>Understanding motivation</h3>
+        <p>Explore what makes an activity feel meaningful to you.</p>
+        <button class="secondary" onclick="openLesson('Understanding motivation','Motivation can come from curiosity, personal meaning, enjoyment or a goal. It can change over time. Reflect on what makes you interested in learning something new.')">BEGIN ↗</button>
+      </article>
+
+      <article class="experience">
+        <small>EXPERIENCE 003 / REFLECTION</small>
+        <h3>A personal observation</h3>
+        <p>Take a moment to observe one everyday behaviour.</p>
+        <button class="secondary" onclick="openLesson('A personal observation','Choose one everyday routine. Think about what usually happens before it begins, what you do, and what happens afterwards. Observation can help you understand patterns.')">BEGIN ↗</button>
+      </article>
+
+    </div>
+
+    <div class="profile-card lesson-panel" id="lesson2">
+      <div class="eyebrow">EXPERIENCE OPENED</div>
+      <h2 id="lessonTitle2"></h2>
+      <p id="lessonBody2"></p>
+      <button class="secondary" onclick="closeLesson()">CLOSE</button>
+    </div>
+
+    <div class="reflection-box">
+      <div class="eyebrow">YOUR REFLECTION SPACE</div>
+      <h2>What are you thinking about?</h2>
+      <p class="muted">Write down an observation, idea or question. Your note is saved in this browser.</p>
+      <textarea id="reflection" placeholder="Start writing your thoughts here..."></textarea>
+      <p class="notice" id="reflectionNotice">Your reflection is saved automatically.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MY JOURNEY -->
+
+<section id="journey" class="view">
+  <div class="content-page">
+
+    <div class="eyebrow">YOUR PERSONAL SPACE</div>
+    <h1>My Journey.</h1>
+
+    <p class="muted">
+      Your journey is not a competition. It is a record of
+      what you explore, what interests you and what you learn.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <strong id="openedCount">0</strong>
+        <span>DISCOVERIES OPENED</span>
+      </div>
+      <div class="stat">
+        <strong id="answeredCount">0</strong>
+        <span>QUESTIONS ANSWERED</span>
+      </div>
+      <div class="stat">
+        <strong id="savedStatus">NO</strong>
+        <span>PROFILE CREATED</span>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="eyebrow">YOUR EXPLORER PROFILE</div>
+      <h2 id="journeyProfileTitle">Your journey starts here.</h2>
+      <p id="journeyProfileText">
+        Complete the discovery questionnaire to create your starting profile.
+      </p>
+      <button class="secondary" onclick="startJourney()">VIEW MY PROFILE ↗</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="eyebrow">A NOTE TO YOURSELF</div>
+      <h2>Growth takes curiosity.</h2>
+      <p>
+        You do not need to have everything figured out.
+        Keep asking questions, exploring ideas and learning
+        about the person you are becoming.
+      </p>
+    </div>
+
+    <button class="secondary" onclick="resetProgress()">RESET MY LOCAL PROGRESS</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="view">
+  <div class="content-page">
+
+    <div class="eyebrow">THE IDEA BEHIND KYNOVA</div>
+    <h1>Understanding yourself is a journey.</h1>
+
+    <div class="profile-card">
+      <h2>Your greatest project is yourself.</h2>
+      <p>
+        KYNOVA is a space built around one central idea:
+        understanding yourself can be one of the most meaningful
+        journeys you undertake.
+      </p>
+      <p>
+        Through psychology, neuroscience, human behaviour,
+        discipline, resilience and self-awareness, KYNOVA
+        encourages people to explore the ideas behind who
+        they are and how they develop.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="eyebrow">OUR APPROACH</div>
+      <h2>Not another productivity platform.</h2>
+      <p class="muted">
+        KYNOVA is designed around exploration, reflection and
+        understanding. Instead of giving everyone the same path,
+        it encourages curiosity and lets people discover what
+        matters to them.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="eyebrow">THE SIX AREAS</div>
+      <div class="library-grid">
+        <article class="experience"><h3>Psychology</h3><p>Explore thoughts, emotions and the mind.</p></article>
+        <article class="experience"><h3>Neuroscience</h3><p>Understand the brain and its processes.</p></article>
+        <article class="experience"><h3>Human Behaviour</h3><p>Explore why people act as they do.</p></article>
+        <article class="experience"><h3>Discipline</h3><p>Understand habits and repeated actions.</p></article>
+        <article class="experience"><h3>Resilience</h3><p>Explore adaptation and learning through challenges.</p></article>
+        <article class="experience"><h3>Self-awareness</h3><p>Learn to observe your own patterns.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap footer">
+  <span>KYNOVA © 2026</span>
+  <span>YOUR GREATEST PROJECT IS YOURSELF.</span>
+</footer>
+
+<script>
+/* ----------------------------------
+   KYNOVA PROTOTYPE 2.0
+   Main application logic
+---------------------------------- */
+
+const STORAGE_KEY = "kynova_v2_complete_progress";
+
+const questions = [
+  {
+    title: "What interests you most?",
+    sub: "Choose the subjects you would most like to explore. You can select more than one.",
+    type: "multi",
+    options: [
+      "Psychology",
+      "Neuroscience",
+      "Human behaviour",
+      "Discipline and habits",
+      "Resilience",
+      "Self-awareness"
+    ]
+  },
+  {
+    title: "What would you like to understand better?",
+    sub: "Choose the areas that make you curious.",
+    type: "multi",
+    options: [
+      "How the mind works",
+      "Why people behave differently",
+      "How habits develop",
+      "How emotions influence decisions",
+      "How people learn",
+      "How to understand myself"
+    ]
+  },
+  {
+    title: "How do you prefer to explore ideas?",
+    sub: "There is no right or wrong answer.",
+    type: "single",
+    options: [
+      "Reading and discovering information",
+      "Interactive activities and experiments",
+      "Reflecting and asking questions",
+      "A combination of everything"
+    ]
+  },
+  {
+    title: "What kind of experience would you enjoy?",
+    sub: "Choose the style that sounds most interesting.",
+    type: "single",
+    options: [
+      "Short daily discoveries",
+      "Longer, deeper explorations",
+      "Flexible experiences whenever I want",
+      "A mixture of daily and flexible experiences"
+    ]
+  },
+  {
+    title: "What would you like KYNOVA to help you explore?",
+    sub: "Choose the areas that matter to you.",
+    type: "multi",
+    options: [
+      "Understanding my thoughts",
+      "Building self-awareness",
+      "Understanding motivation",
+      "Learning about human behaviour",
+      "Developing resilience",
+      "Exploring new ideas"
+    ]
+  },
+  {
+    title: "What is one thing you would like to understand about yourself?",
+    sub: "This is your opportunity to add your own thoughts. You can leave it blank.",
+    type: "text"
+  }
+];
+
+let step = 0;
+let answers = Array(questions.length).fill(null);
+let onboardingComplete = false;
+let opened = 0;
+let editingAnswers = false;
+let mindStep = 0;
+let mindChoice = null;
+let mindCompleted = false;
+let mindReflection = "";
+let mindInsightHtml = "";
+let mindInsightGenerated = false;
+
+/* SAVE AND LOAD */
+
+function saveProgress() {
+  const data = {
+    step,
+    answers,
+    onboardingComplete,
+    opened,
+    reflection: document.getElementById("reflection")?.value || "",
+    mindStep,
+    mindCompleted,
+    mindReflection,
+    mindInsightGenerated
+  };
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  } catch (error) {
+    console.warn("KYNOVA could not save progress:", error);
+  }
+
+  updateJourney();
+}
+
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) return;
+
+    const data = JSON.parse(saved);
+
+    if (Array.isArray(data.answers) && data.answers.length === questions.length) {
+      answers = data.answers;
+    }
+
+    step = Math.max(0, Math.min(Number(data.step) || 0, questions.length - 1));
+    onboardingComplete = data.onboardingComplete === true;
+    opened = Math.max(0, Number(data.opened) || 0);
+    mindStep = Math.max(0, Math.min(Number(data.mindStep) || 0, 3));
+    mindCompleted = data.mindCompleted === true;
+    mindReflection = typeof data.mindReflection === "string" ? data.mindReflection : "";
+    mindInsightGenerated = data.mindInsightGenerated === true;
+
+    if (document.getElementById("reflection")) {
+      document.getElementById("reflection").value = data.reflection || "";
+    }
+
+  } catch (error) {
+    console.warn("KYNOVA could not load saved progress:", error);
+  }
+}
+
+/* NAVIGATION */
+
+function showPage(pageId) {
+  const target = document.getElementById(pageId);
+
+  if (!target) {
+    console.error("KYNOVA page not found:", pageId);
+    return;
+  }
+
+  document.querySelectorAll(".view").forEach(page => {
+    page.classList.remove("show");
+  });
+
+  target.classList.add("show");
+
+  document.querySelectorAll(".navlinks button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+
+  document.getElementById("navlinks").classList.remove("open");
+
+  if (pageId === "journey") updateJourney();
+  if (pageId === "discover") renderPersonalisedDiscover();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleMenu() {
+  document.getElementById("navlinks").classList.toggle("open");
+}
+
+/* QUESTIONNAIRE */
+
+function startJourney() {
+  if (onboardingComplete) {
+    buildProfile();
+    showPage("profile");
+  } else {
+    renderStep();
+    showPage("onboarding");
+  }
+}
+
+function renderStep() {
+  const question = questions[step];
+  const area = document.getElementById("questionArea");
+
+  document.getElementById("stepCount").textContent =
+    `QUESTION ${step + 1} OF ${questions.length}`;
+
+  document.getElementById("progressBar").style.width =
+    `${((step + 1) / questions.length) * 100}%`;
+
+  document.getElementById("backBtn").style.visibility =
+    step === 0 ? "hidden" : "visible";
+
+  document.getElementById("nextBtn").textContent =
+    step === questions.length - 1 ? "COMPLETE JOURNEY ↗" : "CONTINUE ↗";
+
+  let html = `
+    <div class="eyebrow">DISCOVERY / ${String(step + 1).padStart(2,"0")}</div>
+    <h1 class="question">${escapeHTML(question.title)}</h1>
+    <p class="sub">${escapeHTML(question.sub)}</p>
+  `;
+
+  if (question.type === "text") {
+    html += `
+      <textarea class="field"
+        id="textAnswer"
+        placeholder="Write your thoughts here...">${escapeHTML(answers[step] || "")}</textarea>
+    `;
+  } else {
+    html += `<div class="choices">`;
+
+    question.options.forEach(option => {
+      const selected = question.type === "multi"
+        ? (answers[step] || []).includes(option)
+        : answers[step] === option;
+
+      html += `
+        <button class="choice ${selected ? "selected" : ""}"
+          onclick="selectAnswer('${escapeHTML(option)}')">
+          <span>${escapeHTML(option)}</span>
+          <span class="tick">${selected ? "✓" : ""}</span>
+        </button>
+      `;
+    });
+
+    html += `</div>`;
+  }
+
+  area.innerHTML = html;
+
+  if (question.type === "text") {
+    document.getElementById("textAnswer").addEventListener("input", event => {
+      answers[step] = event.target.value;
+      saveProgress();
+    });
+  }
+
+  document.getElementById("onboardNotice").textContent = "";
+}
+
+function selectAnswer(option) {
+  const question = questions[step];
+
+  if (question.type === "multi") {
+    if (!Array.isArray(answers[step])) {
+      answers[step] = [];
+    }
+
+    if (answers[step].includes(option)) {
+      answers[step] = answers[step].filter(item => item !== option);
+    } else {
+      answers[step].push(option);
+    }
+  } else {
+    answers[step] = option;
+  }
+
+  saveProgress();
+  renderStep();
+}
+
+function nextStep() {
+  const question = questions[step];
+
+  if (question.type === "multi" &&
+      (!Array.isArray(answers[step]) || answers[step].length === 0)) {
+    document.getElementById("onboardNotice").textContent =
+      "Please select at least one option to continue.";
+    return;
+  }
+
+  if (question.type === "single" && !answers[step]) {
+    document.getElementById("onboardNotice").textContent =
+      "Please select an option to continue.";
+    return;
+  }
+
+  if (step < questions.length - 1) {
+    step++;
+    saveProgress();
+    renderStep();
+  } else {
+    onboardingComplete = true;
+    saveProgress();
+    buildProfile();
+    showPage("profile");
+  }
+}
+
+function previousStep() {
+  if (step > 0) {
+    step--;
+    saveProgress();
+    renderStep();
+  }
+}
+
+function editAnswers() {
+  editingAnswers = true;
+  onboardingComplete = false;
+  step = 0;
+  saveProgress();
+  renderStep();
+  showPage("onboarding");
+}
+
+/* PROFILE */
+
+function buildProfile() {
+  const interests = Array.isArray(answers[0]) ? answers[0] : [];
+
+  const title = interests.includes("Psychology")
+    ? "The Curious Explorer"
+    : interests.includes("Neuroscience")
+    ? "The Scientific Explorer"
+    : interests.includes("Self-awareness")
+    ? "The Reflective Explorer"
+    : "The Open-Minded Explorer";
+
+  document.getElementById("profileTitle").textContent = title;
+
+  document.getElementById("profileText").textContent =
+    "Your answers give KYNOVA a starting point for understanding your interests. Your journey is flexible, and you can explore any subject whenever curiosity takes you there.";
+
+  document.getElementById("journeyProfileTitle").textContent = title;
+
+  document.getElementById("journeyProfileText").textContent =
+    "Your interests are the starting point of your KYNOVA journey. Keep exploring, reflecting and discovering new perspectives.";
+
+  const chips = document.getElementById("profileChips");
+
+  chips.innerHTML = "";
+
+  interests.forEach(interest => {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = interest;
+    chips.appendChild(chip);
+  });
+
+  const recommendations = [
+    {
+      title: "Explore your mind",
+      text: "Begin with psychology and the way thoughts influence your perspective."
+    },
+    {
+      title: "Understand your behaviour",
+      text: "Explore how experiences, surroundings and habits influence actions."
+    },
+    {
+      title: "Discover your patterns",
+      text: "Use reflection to notice everyday thoughts, reactions and routines."
+    }
+  ];
+
+  const grid = document.getElementById("recommendations");
+  grid.innerHTML = "";
+
+  recommendations.forEach((item, index) => {
+    const card = document.createElement("article");
+    card.className = "rec";
+
+    const small = document.createElement("small");
+    small.textContent = `STARTING POINT 00${index + 1}`;
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.title;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = item.text;
+
+    const button = document.createElement("button");
+    button.className = "secondary";
+    button.textContent = "EXPLORE ↗";
+    button.onclick = () => showPage(index === 0 ? "discover" : "experiences");
+
+    card.append(small, heading, paragraph, button);
+    grid.appendChild(card);
+  });
+
+  updateJourney();
+}
+
+/* PERSONALISED DISCOVER */
+
+const discoveryTopics = [
+  {
+    category: "psychology",
+    title: "The hidden influence of your thoughts",
+    reason: "You showed interest in psychology or understanding how the mind works.",
+    tags: ["Psychology", "How the mind works", "Understanding my thoughts", "How emotions influence decisions"]
+  },
+  {
+    category: "psychology",
+    title: "Understanding emotions",
+    reason: "Your answers suggest you are curious about emotions and how they shape decisions.",
+    tags: ["Psychology", "How emotions influence decisions", "Understanding my thoughts"]
+  },
+  {
+    category: "neuroscience",
+    title: "Inside the world of attention",
+    reason: "You indicated an interest in how the brain works and processes information.",
+    tags: ["Neuroscience", "How the mind works", "Interactive activities and experiments"]
+  },
+  {
+    category: "neuroscience",
+    title: "How your brain learns",
+    reason: "You showed curiosity about learning and how the brain changes through experience.",
+    tags: ["Neuroscience", "How people learn", "How the mind works"]
+  },
+  {
+    category: "behaviour",
+    title: "Why do people follow the crowd?",
+    reason: "You want to understand people and the influences behind their behaviour.",
+    tags: ["Human behaviour", "Why people behave differently", "Learning about human behaviour"]
+  },
+  {
+    category: "behaviour",
+    title: "The science of motivation",
+    reason: "You showed interest in motivation and what influences the choices people make.",
+    tags: ["Human behaviour", "Understanding motivation", "Why people behave differently"]
+  },
+  {
+    category: "discipline",
+    title: "How habits are formed",
+    reason: "You are interested in habits, repeated behaviour and how routines develop.",
+    tags: ["Discipline and habits", "How habits develop", "Understanding motivation"]
+  },
+  {
+    category: "discipline",
+    title: "Your environment shapes behaviour",
+    reason: "You may enjoy exploring how surroundings influence actions and routines.",
+    tags: ["Discipline and habits", "How habits develop", "Understanding motivation"]
+  },
+  {
+    category: "resilience",
+    title: "Understanding resilience",
+    reason: "You expressed an interest in resilience and how people adapt to challenges.",
+    tags: ["Resilience", "Developing resilience"]
+  },
+  {
+    category: "resilience",
+    title: "The role of setbacks",
+    reason: "You may find it useful to explore how people learn from unexpected outcomes.",
+    tags: ["Resilience", "Developing resilience", "Reflecting and asking questions"]
+  },
+  {
+    category: "awareness",
+    title: "Recognising your patterns",
+    reason: "You showed interest in understanding yourself and noticing personal patterns.",
+    tags: ["Self-awareness", "How to understand myself", "Understanding my thoughts", "Building self-awareness"]
+  },
+  {
+    category: "awareness",
+    title: "What shapes your values?",
+    reason: "You may enjoy reflecting on the beliefs and principles that matter to you.",
+    tags: ["Self-awareness", "How to understand myself", "Building self-awareness"]
+  }
+];
+
+function renderPersonalisedDiscover() {
+  const grid = document.getElementById("personalisedGrid");
+  const intro = document.getElementById("personalisedIntro");
+  if (!grid || !intro) return;
+
+  if (!onboardingComplete) {
+    intro.textContent = "Complete your discovery questionnaire and KYNOVA will use your interests to suggest a few starting points. Your curiosity can always take you somewhere else.";
+    grid.innerHTML = '<p class="personalised-empty">Your recommendations will appear here after you complete the discovery questionnaire. In the meantime, explore the full library below.</p>';
+    return;
+  }
+
+  const selected = [
+    ...(Array.isArray(answers[0]) ? answers[0] : []),
+    ...(Array.isArray(answers[1]) ? answers[1] : []),
+    ...(Array.isArray(answers[4]) ? answers[4] : [])
+  ];
+  const normalise = value => String(value).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const chosen = new Set(selected.map(normalise));
+  const freeText = normalise(answers[5] || "");
+
+  const scored = discoveryTopics.map(topic => {
+    let score = 0;
+    topic.tags.forEach(tag => {
+      const tagText = normalise(tag);
+      if (chosen.has(tagText)) score += 3;
+      else if ([...chosen].some(answer => answer && (answer.includes(tagText) || tagText.includes(answer)))) score += 1;
+      if (freeText && tagText.split(" ").some(word => word.length > 4 && freeText.includes(word))) score += 1;
+    });
+    return { ...topic, score };
+  }).sort((a, b) => b.score - a.score);
+
+  const top = scored.filter(topic => topic.score > 0).slice(0, 3);
+  const recommendations = top.length ? top : scored.slice(0, 3);
+
+  intro.textContent = top.length
+    ? "These starting points connect with the interests you selected. They are suggestions, not limits — the whole KYNOVA library remains open to you."
+    : "Your answers give us a starting point. Here are three broad discoveries to help you find what interests you most.";
+
+  grid.innerHTML = "";
+  recommendations.forEach((topic, index) => {
+    const card = document.createElement("article");
+    card.className = "personalised-card";
+
+    const label = document.createElement("small");
+    label.textContent = `SUGGESTED STARTING POINT 0${index + 1}`;
+
+    const heading = document.createElement("h3");
+    heading.textContent = topic.title;
+
+    const description = document.createElement("p");
+    description.textContent = topic.reason;
+
+    const why = document.createElement("p");
+    why.className = "reason";
+    why.textContent = top.length ? "WHY THIS CONNECTS: Based on your questionnaire answers." : "WHY START HERE: A broad introduction to the KYNOVA library.";
+
+    const button = document.createElement("button");
+    button.className = "secondary";
+    button.textContent = "EXPLORE ↗";
+    button.onclick = () => {
+      showPage("discover");
+      const original = [...document.querySelectorAll(".discover-card")].find(item =>
+        item.querySelector("h3")?.textContent.trim() === topic.title
+      );
+      if (original) {
+        const action = original.querySelector("button");
+        if (action) action.click();
+      }
+    };
+
+    card.append(label, heading, description, why, button);
+    grid.appendChild(card);
+  });
+}
+
+/* DISCOVER FILTERS */
+
+function filterDiscover(category, button) {
+  document.querySelectorAll(".filter-btn").forEach(filter => {
+    filter.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  document.querySelectorAll(".discover-card").forEach(card => {
+    const matches =
+      category === "all" || card.dataset.category === category;
+
+    card.style.display = matches ? "block" : "none";
+  });
+}
+
+/* LESSONS */
+
+function openLesson(title, body) {
+  const discover = document.getElementById("discover");
+  const experiences = document.getElementById("experiences");
+
+  const isDiscover = discover.classList.contains("show");
+
+  const panel = document.getElementById(
+    isDiscover ? "lesson" : "lesson2"
+  );
+
+  document.getElementById(
+    isDiscover ? "lessonTitle" : "lessonTitle2"
+  ).textContent = title;
+
+  document.getElementById(
+    isDiscover ? "lessonBody" : "lessonBody2"
+  ).textContent = body;
+
+  panel.classList.add("show");
+
+  opened++;
+  saveProgress();
+
+  panel.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function closeLesson() {
+  document.getElementById("lesson").classList.remove("show");
+  document.getElementById("lesson2").classList.remove("show");
+}
+
+/* GUIDED EXPERIENCE — UNDERSTANDING YOUR MIND */
+
+const mindExperienceSteps = [
+  {
+    label: "THE STARTING POINT",
+    title: "Your mind is an interpreter.",
+    copy: "Your brain is constantly taking in information and helping you make sense of what is happening around you. But you do not experience every situation as a perfectly complete recording. Your past experiences, expectations, attention and emotions can all influence the meaning you give to an event.",
+    insight: "An important distinction: what happened and what you think it means are connected, but they are not always the same thing.",
+    type: "learn"
+  },
+  {
+    label: "THOUGHTS & INTERPRETATIONS",
+    title: "A thought is not automatically a fact.",
+    copy: "Imagine you send a message to someone and they do not reply for a while. One possible thought is, “They must be annoyed with me.” That interpretation might feel convincing, but you do not yet have enough information to know why they have not replied.",
+    insight: "Try separating the observation from the interpretation. Observation: there has not been a reply yet. Interpretation: they are upset. The second statement adds a meaning that has not been confirmed.",
+    type: "choice",
+    question: "Which response leaves the most room for what you do not know?",
+    options: [
+      "“They are definitely upset with me.”",
+      "“There could be several reasons. I do not know yet.”",
+      "“I should assume the worst so I am prepared.”"
+    ],
+    feedback: [
+      "This treats one possible explanation as certain. It may help to pause and ask what evidence you actually have.",
+      "That's the most balanced option. It recognises the uncertainty without jumping to a conclusion.",
+      "Preparing for every negative possibility can make an uncertain situation feel more definite than it is. You can wait for more information."
+    ],
+    correct: 1
+  },
+  {
+    label: "A MOMENT TO PAUSE",
+    title: "Look for another perspective.",
+    copy: "Now imagine a group discussion. Everyone seems to agree with one idea, but you are not sure it makes sense. It can be tempting to accept the group's view simply because it is popular. Social influence can affect what people say and do, even when they have questions of their own.",
+    insight: "A useful thinking habit is to pause, consider the evidence, and ask whether another explanation could also make sense. This is not about disagreeing for the sake of it — it is about thinking carefully.",
+    type: "choice",
+    question: "What is the most thoughtful next step?",
+    options: [
+      "Agree immediately because everyone else agrees.",
+      "Reject the idea immediately to be different.",
+      "Ask a respectful question and consider the reasons behind the idea."
+    ],
+    feedback: [
+      "A group's agreement can be useful information, but it does not replace thinking through the reasons.",
+      "Disagreeing automatically is still letting the group decide your response. Look at the idea itself.",
+      "Good approach. A respectful question gives you a chance to understand the reasoning and evaluate the idea."
+    ],
+    correct: 2
+  },
+  {
+    label: "MAKE IT PERSONAL",
+    title: "Let's explore your own thinking.",
+    copy: "Personal insight begins when you notice a pattern without immediately judging yourself for it. Share only what you feel comfortable sharing. Your answer is not a test, and there is no perfect response.",
+    insight: "KYNOVA will offer a possible perspective based on the words you share — not a diagnosis, score, or fixed label. You decide whether the interpretation fits.",
+    type: "reflection"
+  }
+];
+
+function startMindExperience() {
+  mindChoice = null;
+  if (mindCompleted) {
+    renderMindComplete();
+  } else {
+    renderMindExperience();
+  }
+  document.getElementById("mindExperience").classList.add("show");
+  document.getElementById("mindExperience").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function closeMindExperience() {
+  document.getElementById("mindExperience").classList.remove("show");
+}
+
+function renderMindExperience() {
+  document.getElementById("mindNextButton").onclick = nextMindStep;
+  const stepData = mindExperienceSteps[mindStep];
+  const content = document.getElementById("mindExperienceContent");
+  if (!content) return;
+
+  document.getElementById("mindStepCount").textContent =
+    `EXPLORATION / 0${mindStep + 1} OF 04`;
+  document.getElementById("mindProgressBar").style.width =
+    `${((mindStep + 1) / mindExperienceSteps.length) * 100}%`;
+  document.getElementById("mindBackButton").style.visibility =
+    mindStep === 0 ? "hidden" : "visible";
+  document.getElementById("mindNextButton").textContent =
+    mindStep === mindExperienceSteps.length - 1 ? "COMPLETE EXPLORATION ↗" : "CONTINUE ↗";
+  document.getElementById("mindNotice").textContent = "";
+
+  let html = `
+    <div class="mind-step-label">${escapeHTML(stepData.label)}</div>
+    <h2 class="mind-step-title">${escapeHTML(stepData.title)}</h2>
+    <p class="mind-step-copy">${escapeHTML(stepData.copy)}</p>
+    <div class="mind-insight">${escapeHTML(stepData.insight)}</div>
+  `;
+
+  if (stepData.type === "choice") {
+    html += `<h3>${escapeHTML(stepData.question)}</h3><div class="mind-options">`;
+    stepData.options.forEach((option, index) => {
+      html += `<button class="mind-option ${mindChoice === index ? "selected" : ""}" onclick="chooseMindAnswer(${index})">${escapeHTML(option)}</button>`;
+    });
+    html += `</div><div class="mind-feedback ${mindChoice === null ? "" : "show"}" id="mindFeedback">${mindChoice === null ? "" : escapeHTML(stepData.feedback[mindChoice])}</div>`;
+  }
+
+  if (stepData.type === "reflection") {
+    html += `
+      <h3 class="mind-personal-prompt">What have you noticed about your thoughts, feelings, or behaviour that you would like to understand better?</h3>
+      <p class="mind-step-copy">You could describe a thought pattern, an emotion, a habit, a decision, or something that happens in your relationships. Use your own words.</p>
+      <textarea class="mind-reflection" id="mindReflectionInput" placeholder="I usually notice that...">${escapeHTML(mindReflection)}</textarea>
+      <div class="mind-actions" style="justify-content:flex-start;margin-top:14px">
+        <button class="primary" type="button" onclick="generatePersonalInsight()">REFLECT ON MY ANSWER ↗</button>
+      </div>
+      <div class="mind-insight-response ${mindInsightGenerated ? "show" : ""}" id="mindInsightResponse">${mindInsightGenerated ? getPersonalInsightMarkup(mindReflection) : ""}</div>
+      <p class="mind-insight-note">Your reflection and generated insight are saved locally in this browser on this device. Avoid including highly private information.</p>
+    `;
+  }
+
+  content.innerHTML = html;
+
+  if (stepData.type === "reflection") {
+    document.getElementById("mindReflectionInput").addEventListener("input", event => {
+      mindReflection = event.target.value;
+      mindInsightGenerated = false;
+      mindInsightHtml = "";
+      saveProgress();
+      const response = document.getElementById("mindInsightResponse");
+      if (response) { response.classList.remove("show"); response.innerHTML = ""; }
+    });
+  }
+}
+
+function getPersonalInsightMarkup(rawAnswer) {
+  const answer = String(rawAnswer || "").trim().toLowerCase();
+  let recognition = "You've noticed something about your own experience and taken time to put it into words. That is a useful starting point, even if the pattern is not clear yet.";
+  let possibility = "There may be more than one reason behind this. Your experiences, current situation, feelings and habits can all play a part. Treat this as a possibility to explore, not a conclusion about who you are.";
+  let challenge = "When does this tend to happen, and what usually happens just before and just after it? Looking at the context may reveal more than a label can.";
+
+  // Look for higher-priority safety and impact cues first.
+  if (/\b(hit|hitting|punch|punching|slap|slapping|kick|kicking|physically hurt|hurt people| hurting people|push people)\b/.test(answer)) {
+    recognition = "You're describing behaviour that may physically hurt someone. It's important to take that seriously and be honest about its impact.";
+    possibility = "Physically hurting someone is not okay, even when you're angry, overwhelmed or provoked. That does not mean you are a bad person, but it does mean the behaviour needs to stop and you need support to handle what is happening safely.";
+    challenge = "Is anyone at risk of being hurt right now? If yes, move away from the situation, give everyone space, and tell a trusted adult immediately. If this has happened before, speak with a trusted adult or school counsellor so you can make a safe plan before it happens again.";
+  } else if (/\b(yell|yelling|shout|shouting|insult|insulting|mean to|snap at|lose my temper|anger|angry|rage)\b/.test(answer)) {
+    recognition = "You've noticed that strong frustration or anger can affect how you speak or respond to people. Recognising the pattern is a responsible first step.";
+    possibility = "Anger can signal that something feels unfair, stressful or overwhelming. The feeling itself is not bad; what matters is how you act on it and how your actions affect other people.";
+    challenge = "What tends to happen just before you react, and what could help you pause, lower the intensity and respond without hurting or frightening anyone?";
+  } else if (/\b(replay|replaying|again|conversation|said|past|mistake|embarrass|cringe)\b/.test(answer)) {
+    recognition = "Your answer suggests you often revisit something that has already happened. You may be trying to understand it or work out what you could do differently.";
+    possibility = "Reviewing an experience can help you learn. But if you keep repeating the same thoughts without gaining new information, reflection can turn into a loop that leaves you feeling stuck.";
+    challenge = "What is one practical lesson you can take from that moment? Once you've found it, what would help you let the rest of the replay go?";
+  } else if (/\b(outcome|future|what if|worst|could happen|possibilit|wrong|go wrong|uncertain)\b/.test(answer)) {
+    recognition = "You've noticed your attention moving towards what might happen next, especially possible problems or uncertain outcomes.";
+    possibility = "Thinking ahead can help you prepare. Trying to predict every possibility, though, can make uncertainty feel like a problem you must solve completely before moving forward.";
+    challenge = "Which part of this situation can you realistically influence, and what is one reasonable next step without needing to know exactly how everything will turn out?";
+  } else if (/\b(reassur|ask someone|check|approval|certain|sure|validation)\b/.test(answer)) {
+    recognition = "You've noticed that checking with others or seeking reassurance may be part of how you handle uncertainty.";
+    possibility = "Getting another person's perspective can be helpful. If you need repeated reassurance before you can feel settled, it may only ease the uncertainty briefly.";
+    challenge = "What evidence would be enough for you to make a thoughtful decision, even if nobody could promise that it will turn out perfectly?";
+  } else if (/\b(decision|choose|choice|option|decide|can't decide)\b/.test(answer)) {
+    recognition = "Your answer points to the effort of making a decision when more than one option matters to you.";
+    possibility = "You may be trying to avoid making a mistake. Careful thinking is useful, but waiting for a guaranteed perfect choice can make it harder to move forward.";
+    challenge = "What matters most in this decision, and what would count as enough information to choose a sensible next step?";
+  } else if (/\b(sleep|tired|stress|stressed|anxious|worry|worried|overwhelm|pressure)\b/.test(answer)) {
+    recognition = "It sounds as though this has been taking up energy or making things feel difficult lately.";
+    possibility = "When several demands or worries build up, it can become harder to think clearly. That does not mean you are failing; it may be a sign that you need support, rest or a more manageable next step.";
+    challenge = "What is one thing you can make smaller or ask for help with today? Is there someone you trust who should know how things have been feeling?";
+  } else if (/\b(hate people|can't stand people|avoid people|alone|lonely|left out|isolat)\b/.test(answer)) {
+    recognition = "You're describing distance or difficult feelings in your relationships with other people. That can be worth exploring without judging yourself for having the feeling.";
+    possibility = "Wanting space can be a normal response to stress or disappointment. If the distance is leaving you isolated or affecting relationships you care about, it may help to understand what is underneath it.";
+    challenge = "Are you looking for healthy space, protecting yourself from a particular situation, or wishing that a relationship felt different? Those are different needs.";
+  } else if (/\b(help people|kind|kindness|care about|support others|empathy|generous)\b/.test(answer)) {
+    recognition = "You've noticed a caring or supportive part of how you relate to other people.";
+    possibility = "That can strengthen relationships and help people feel supported. It is also worth remembering that caring for others works best alongside respect for your own needs and boundaries.";
+    challenge = "How do you know when helping someone is genuinely useful, and how do you make sure you're not taking responsibility for everything yourself?";
+  } else if (/\b(procrastinat|put off|avoid work|can't start|cannot start|motivat|distract|focus)\b/.test(answer)) {
+    recognition = "You've noticed a gap between what you intend to do and what you actually find yourself doing.";
+    possibility = "That gap is not automatically laziness. A task may feel unclear, too large, boring, stressful or difficult to begin. Understanding the obstacle is more useful than simply criticising yourself.";
+    challenge = "What is the smallest visible first step, and what specifically tends to get in the way of starting it?";
+  } else if (/\b(compare|comparison|jealous|envy|better than|not good enough|inferior)\b/.test(answer)) {
+    recognition = "You've noticed that comparing yourself with other people affects how you see your own progress or abilities.";
+    possibility = "Comparison can sometimes show you what you value, but it can also leave out the different circumstances, strengths and challenges each person has.";
+    challenge = "What quality or goal is the comparison pointing towards, and how could you work on it using your own progress as the measure?";
+  } else if (/\b(boundar|people please|can't say no|cannot say no|pressure from friends|peer pressure)\b/.test(answer)) {
+    recognition = "You're noticing how other people's expectations may influence the choices you make.";
+    possibility = "Being considerate can be a strength, but agreeing to everything can leave too little room for your own needs. Respectful boundaries help protect both sides of a relationship.";
+    challenge = "What would you choose if you felt allowed to say no respectfully, and what makes that response difficult at the moment?";
+  } else if (/\b(proud|improv|progress|achiev|confident|brave|stood up for)\b/.test(answer)) {
+    recognition = "You're recognising a moment of progress or a quality you would like to build on. It is worth noticing what you did that contributed to it.";
+    possibility = "Confidence often grows when you can identify specific actions and choices, rather than relying only on how you feel in one moment.";
+    challenge = "What did you do that helped create this result, and how could you carry that useful behaviour into another situation?";
+  } else if (/\b(sad|upset|hurt|disappoint|grief|miss someone|cry|unhappy)\b/.test(answer)) {
+    recognition = "You're describing a difficult feeling, and it sounds like the experience matters to you.";
+    possibility = "Feelings such as sadness or disappointment can point to something important: a loss, an unmet need, a conflict or something you hoped would be different. You do not have to dismiss the feeling to understand it.";
+    challenge = "What do you think this feeling is connected to, and who is a safe person you could talk to if you don't want to carry it alone?";
+  } else if (/\b(fear|scared|afraid|nervous|confidence|shy)\b/.test(answer)) {
+    recognition = "You've noticed that fear or uncertainty may be shaping how you approach a situation.";
+    possibility = "Feeling nervous does not prove you are incapable. It may mean the situation matters to you or feels unfamiliar, and you may benefit from taking it in smaller steps.";
+    challenge = "What is the smallest safe step you could try, and what support would make that step feel more manageable?";
+  }
+
+  return `<h3>01 / WHAT KYNOVA NOTICES</h3><p>${escapeHTML(recognition)}</p><h3>02 / A POSSIBLE PERSPECTIVE</h3><p>${escapeHTML(possibility)}</p><h3>03 / A QUESTION TO CONSIDER</h3><p>${escapeHTML(challenge)}</p><p class="mind-insight-note">This reflection prompt is based on a few language cues, not an AI diagnosis or a complete understanding of you. It may miss context or get things wrong. If it doesn't fit, you can disagree with it.</p>`;
+}
+function generatePersonalInsight() {
+  const field = document.getElementById("mindReflectionInput");
+  const response = document.getElementById("mindInsightResponse");
+  if (!field || !response) return;
+
+  mindReflection = field.value.trim();
+  if (mindReflection.length < 8) {
+    document.getElementById("mindNotice").textContent = "Add a little more detail so KYNOVA has something meaningful to reflect on. You can keep it brief.";
+    field.focus();
+    return;
+  }
+
+  mindInsightHtml = getPersonalInsightMarkup(mindReflection);
+  mindInsightGenerated = true;
+  response.innerHTML = mindInsightHtml;
+  response.classList.add("show");
+  document.getElementById("mindNotice").textContent = "A possible reflection is ready. Consider whether it fits your experience; you can disagree with it.";
+  saveProgress();
+  response.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function chooseMindAnswer(index) {
+  mindChoice = index;
+  renderMindExperience();
+  const feedback = document.getElementById("mindFeedback");
+  if (feedback) feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function nextMindStep() {
+  const current = mindExperienceSteps[mindStep];
+  if (current.type === "choice" && mindChoice === null) {
+    document.getElementById("mindNotice").textContent = "Choose the response you think is most thoughtful before continuing.";
+    return;
+  }
+
+  if (mindStep < mindExperienceSteps.length - 1) {
+    mindStep++;
+    mindChoice = null;
+    saveProgress();
+    renderMindExperience();
+    return;
+  }
+
+  mindCompleted = true;
+  saveProgress();
+  renderMindComplete();
+}
+
+function previousMindStep() {
+  if (mindStep > 0) {
+    mindStep--;
+    mindChoice = null;
+    saveProgress();
+    renderMindExperience();
+  }
+}
+
+function renderMindComplete() {
+  document.getElementById("mindStepCount").textContent = "EXPLORATION COMPLETE";
+  document.getElementById("mindProgressBar").style.width = "100%";
+  document.getElementById("mindExperienceContent").innerHTML = `
+    <div class="mind-step-label">A NEW PERSPECTIVE</div>
+    <h2 class="mind-step-title">Understanding begins with curiosity.</h2>
+    <div class="mind-complete">
+      <h3>You've completed your first guided exploration.</h3>
+      <p>You explored how thoughts can be interpretations, how social situations can influence decisions, and how pausing can create room for another perspective.</p>
+      <p>There is no score and no personality label. The value is in practising thoughtful observation.</p>
+    </div>
+    <div class="mind-insight">A question to carry with you: “What do I know, what am I assuming, and what else could be true?”</div>
+  `;
+  document.getElementById("mindBackButton").style.visibility = "visible";
+  document.getElementById("mindNextButton").textContent = "EXPLORE AGAIN ↗";
+  document.getElementById("mindNextButton").onclick = restartMindExperience;
+  document.getElementById("mindNotice").textContent = "Your completion and reflection are saved in this browser.";
+  document.getElementById("mindExperienceStatus").textContent = "COMPLETED · You can revisit this exploration whenever you like.";
+}
+
+function restartMindExperience() {
+  mindStep = 0;
+  mindChoice = null;
+  mindCompleted = false;
+  mindReflection = "";
+  mindInsightHtml = "";
+  mindInsightGenerated = false;
+  saveProgress();
+  document.getElementById("mindNextButton").onclick = nextMindStep;
+  renderMindExperience();
+}
+
+/* JOURNEY */
+
+function updateJourney() {
+  const answered = answers.filter(answer => {
+    if (Array.isArray(answer)) return answer.length > 0;
+    return typeof answer === "string" && answer.trim().length > 0;
+  }).length;
+
+  document.getElementById("openedCount").textContent = opened;
+  document.getElementById("answeredCount").textContent = answered;
+  document.getElementById("savedStatus").textContent =
+    onboardingComplete ? "YES" : "NO";
+}
+
+/* REFLECTION */
+
+function saveReflection() {
+  const field = document.getElementById("reflection");
+
+  if (!field) return;
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const data = saved ? JSON.parse(saved) : {};
+
+    data.reflection = field.value;
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+    document.getElementById("reflectionNotice").textContent =
+      "Your reflection has been saved.";
+  } catch (error) {
+    document.getElementById("reflectionNotice").textContent =
+      "Your reflection could not be saved.";
+  }
+}
+
+/* UTILITIES */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function resetProgress() {
+  const confirmed = confirm(
+    "Are you sure? This will erase your saved KYNOVA answers and reflections from this browser."
+  );
+
+  if (!confirmed) return;
+
+  localStorage.removeItem(STORAGE_KEY);
+
+  answers = Array(questions.length).fill(null);
+  step = 0;
+  onboardingComplete = false;
+  opened = 0;
+  mindStep = 0;
+  mindChoice = null;
+  mindCompleted = false;
+  mindReflection = "";
+  mindInsightHtml = "";
+  mindInsightGenerated = false;
+  document.getElementById("mindExperience").classList.remove("show");
+  document.getElementById("mindExperienceStatus").textContent = "A guided experience · About 5–8 minutes · Go at your own pace";
+
+  document.getElementById("reflection").value = "";
+
+  updateJourney();
+  showPage("home");
+}
+
+/* START APPLICATION */
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadProgress();
+
+  document.getElementById("reflection").addEventListener(
+    "input",
+    saveReflection
+  );
+
+  if (onboardingComplete) {
+    buildProfile();
+  }
+
+  if (mindCompleted) {
+    document.getElementById("mindExperienceStatus").textContent = "COMPLETED · You can revisit this exploration whenever you like.";
+  }
+
+  updateJourney();
+});
+</script>
+
+</body>
+</html>
